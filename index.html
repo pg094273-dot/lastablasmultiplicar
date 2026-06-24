@@ -1,0 +1,1326 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego Tablas de Multiplicar</title>
+  <meta name="description" content="Webapp visual para aprender y practicar las tablas de multiplicar del 1 al 10 con minijuegos, recompensas y seguimiento en pantalla." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.1rem);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+
+      --color-bg: #fff7ec;
+      --color-surface: #fffdf8;
+      --color-surface-2: #fff4de;
+      --color-surface-offset: #ffe8bf;
+      --color-surface-offset-2: #ffe0a8;
+      --color-surface-dynamic: #ffd27f;
+      --color-border: rgba(114, 75, 20, 0.14);
+      --color-divider: rgba(114, 75, 20, 0.08);
+      --color-text: #3d2a19;
+      --color-text-muted: #7a6149;
+      --color-text-faint: #b29373;
+      --color-text-inverse: #fffdf9;
+      --color-primary: #ff8a00;
+      --color-primary-hover: #e57800;
+      --color-primary-active: #bf6200;
+      --color-primary-highlight: #ffe4bb;
+      --color-success: #2ca66f;
+      --color-success-hover: #208457;
+      --color-success-active: #14583a;
+      --color-success-highlight: #daf5e8;
+      --color-blue: #3f7cff;
+      --color-blue-hover: #2d65df;
+      --color-blue-active: #1f49aa;
+      --color-blue-highlight: #dfe8ff;
+      --color-purple: #8854ff;
+      --color-purple-hover: #6d3fe0;
+      --color-purple-active: #5125b6;
+      --color-purple-highlight: #e7ddff;
+      --color-error: #e6507a;
+      --color-error-highlight: #ffe0e8;
+      --radius-sm: 0.5rem;
+      --radius-md: 0.9rem;
+      --radius-lg: 1.2rem;
+      --radius-xl: 1.6rem;
+      --radius-full: 9999px;
+      --shadow-sm: 0 4px 12px rgba(89, 58, 22, 0.08);
+      --shadow-md: 0 10px 24px rgba(89, 58, 22, 0.12);
+      --shadow-lg: 0 18px 44px rgba(89, 58, 22, 0.16);
+      --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: 'Baloo 2', 'Trebuchet MS', sans-serif;
+      --font-body: 'Nunito', 'Arial', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #17120f;
+      --color-surface: #221b16;
+      --color-surface-2: #2a221b;
+      --color-surface-offset: #33291f;
+      --color-surface-offset-2: #3c3024;
+      --color-surface-dynamic: #58442a;
+      --color-border: rgba(255, 214, 160, 0.14);
+      --color-divider: rgba(255, 214, 160, 0.08);
+      --color-text: #fff0da;
+      --color-text-muted: #d8b88f;
+      --color-text-faint: #8f7554;
+      --color-text-inverse: #2e241c;
+      --color-primary: #ffb44c;
+      --color-primary-hover: #ffc36f;
+      --color-primary-active: #ffd79f;
+      --color-primary-highlight: #46331d;
+      --color-success: #62d79f;
+      --color-success-hover: #79e8b2;
+      --color-success-active: #a1f2cb;
+      --color-success-highlight: #263a31;
+      --color-blue: #79a2ff;
+      --color-blue-hover: #97b6ff;
+      --color-blue-active: #c2d3ff;
+      --color-blue-highlight: #27304a;
+      --color-purple: #b18eff;
+      --color-purple-hover: #c4a9ff;
+      --color-purple-active: #dccdff;
+      --color-purple-highlight: #34284f;
+      --color-error: #ff7fa1;
+      --color-error-highlight: #492730;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.18);
+      --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.24);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.34);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --color-bg: #17120f;
+        --color-surface: #221b16;
+        --color-surface-2: #2a221b;
+        --color-surface-offset: #33291f;
+        --color-surface-offset-2: #3c3024;
+        --color-surface-dynamic: #58442a;
+        --color-border: rgba(255, 214, 160, 0.14);
+        --color-divider: rgba(255, 214, 160, 0.08);
+        --color-text: #fff0da;
+        --color-text-muted: #d8b88f;
+        --color-text-faint: #8f7554;
+        --color-text-inverse: #2e241c;
+        --color-primary: #ffb44c;
+        --color-primary-hover: #ffc36f;
+        --color-primary-active: #ffd79f;
+        --color-primary-highlight: #46331d;
+        --color-success: #62d79f;
+        --color-blue: #79a2ff;
+        --color-purple: #b18eff;
+        --color-error: #ff7fa1;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-text-size-adjust: none;
+      text-size-adjust: none;
+      scroll-behavior: smooth;
+    }
+    body {
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.5;
+      color: var(--color-text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 184, 73, 0.28), transparent 28%),
+        radial-gradient(circle at top right, rgba(136, 84, 255, 0.14), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(63, 124, 255, 0.14), transparent 20%),
+        var(--color-bg);
+    }
+    img, svg { display: block; max-width: 100%; }
+    button, input, select { font: inherit; }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform var(--transition-interactive), background var(--transition-interactive), color var(--transition-interactive), box-shadow var(--transition-interactive), border-color var(--transition-interactive);
+    }
+    button:active { transform: translateY(1px) scale(0.985); }
+    :focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--color-blue) 78%, white 22%);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: -3rem;
+      background: var(--color-blue);
+      color: white;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-full);
+      z-index: 999;
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .skip-link:focus { top: var(--space-4); }
+
+    .app-shell {
+      width: min(1180px, calc(100% - 1.5rem));
+      margin: 0 auto;
+      padding: var(--space-4) 0 var(--space-8);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
+      background: rgba(255,255,255,0.38);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--color-primary), #ffd36a);
+      color: white;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-md);
+      flex-shrink: 0;
+    }
+    .brand-logo svg { width: 34px; height: 34px; }
+    .brand h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+    .brand p {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .icon-btn, .pill-btn, .mode-btn, .table-btn, .answer-btn, .card-btn {
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: var(--radius-full);
+      font-weight: 800;
+    }
+    .icon-btn {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      color: var(--color-text);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .icon-btn:hover { background: var(--color-surface-2); }
+    .icon-btn svg { width: 22px; height: 22px; }
+
+    .grid {
+      display: grid;
+      gap: var(--space-4);
+      grid-template-columns: 320px 1fr;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar {
+      padding: var(--space-4);
+      position: sticky;
+      top: var(--space-4);
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+    .section-title h2, .section-title h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      line-height: 1.1;
+    }
+    .section-title span {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      font-weight: 800;
+    }
+
+    .helper {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      max-width: 35ch;
+    }
+
+    .table-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .table-btn {
+      padding: var(--space-3);
+      border: 2px solid transparent;
+      background: var(--color-surface-2);
+      color: var(--color-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      box-shadow: inset 0 0 0 1px var(--color-border);
+    }
+    .table-btn small { font-size: var(--text-xs); opacity: 0.82; }
+    .table-btn.active {
+      background: linear-gradient(135deg, var(--color-primary), #ffcf67);
+      color: white;
+      border-color: rgba(255,255,255,0.38);
+      box-shadow: var(--shadow-md);
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+    .stat-card {
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+    }
+    .stat-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      line-height: 1;
+      margin-bottom: var(--space-2);
+    }
+    .stat-card span {
+      display: block;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      font-weight: 800;
+    }
+
+    .content {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .hero {
+      padding: var(--space-5);
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--space-4);
+      align-items: center;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -4rem -4rem auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(136, 84, 255, 0.18), transparent 66%);
+      pointer-events: none;
+    }
+    .hero-copy h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      line-height: 1;
+      margin-bottom: var(--space-3);
+    }
+    .hero-copy p {
+      color: var(--color-text-muted);
+      max-width: 50ch;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+    .tag {
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-full);
+      background: var(--color-primary-highlight);
+      color: var(--color-text);
+      font-size: var(--text-sm);
+      font-weight: 800;
+    }
+    .hero-illustration {
+      min-height: 220px;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255,255,255,0.9), transparent 14%),
+        radial-gradient(circle at 70% 28%, rgba(255,255,255,0.72), transparent 10%),
+        linear-gradient(135deg, #ffe17a, #ff9b54 44%, #8f67ff 100%);
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.28);
+      animation: floaty 3.4s ease-in-out infinite;
+    }
+    .bubble.b1 { width: 56px; height: 56px; left: 16px; top: 18px; }
+    .bubble.b2 { width: 84px; height: 84px; right: 20px; top: 22px; animation-delay: .6s; }
+    .bubble.b3 { width: 34px; height: 34px; left: 44%; bottom: 20px; animation-delay: 1.1s; }
+    .planet {
+      position: absolute;
+      inset: auto auto 18px 20px;
+      display: flex;
+      gap: var(--space-3);
+      align-items: flex-end;
+    }
+    .planet div {
+      width: 76px;
+      border-radius: 999px 999px 22px 22px;
+      background: rgba(255,255,255,0.88);
+      display: grid;
+      place-items: center;
+      color: #ff8a00;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+    .planet .p1 { height: 108px; }
+    .planet .p2 { height: 144px; color: #6a49ff; }
+    .planet .p3 { height: 92px; color: #2ca66f; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes celebrate {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(130px) rotate(180deg); opacity: 0; }
+    }
+
+    .modes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+    .mode-btn {
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      text-align: left;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      min-height: 102px;
+    }
+    .mode-btn strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-1);
+    }
+    .mode-btn span {
+      display: block;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--color-purple) 88%, white 12%), color-mix(in srgb, var(--color-blue) 72%, white 28%));
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+    .mode-btn.active span { color: rgba(255,255,255,0.9); }
+
+    .game-card {
+      padding: var(--space-5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .status-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    .badge {
+      padding: 0.55rem 0.8rem;
+      border-radius: var(--radius-full);
+      font-weight: 800;
+      font-size: var(--text-sm);
+    }
+    .badge.orange { background: var(--color-primary-highlight); }
+    .badge.blue { background: var(--color-blue-highlight); }
+    .badge.green { background: var(--color-success-highlight); }
+    .badge.purple { background: var(--color-purple-highlight); }
+
+    .problem-wrap {
+      display: grid;
+      gap: var(--space-4);
+      justify-items: center;
+      text-align: center;
+      padding: var(--space-4) 0;
+    }
+    .mascot-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+    .mascot {
+      width: 82px;
+      height: 82px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #fff5cc, #ffd981);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      animation: floaty 3.2s ease-in-out infinite;
+    }
+    .mascot::before, .mascot::after {
+      content: "";
+      position: absolute;
+      top: 24px;
+      width: 12px;
+      height: 12px;
+      background: #5f4117;
+      border-radius: 50%;
+    }
+    .mascot::before { left: 21px; }
+    .mascot::after { right: 21px; }
+    .mascot-mouth {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 12px;
+      border-bottom: 4px solid #5f4117;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .problem {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-5);
+      border-radius: var(--radius-xl);
+      background: var(--color-surface-2);
+      box-shadow: inset 0 0 0 1px var(--color-border), var(--shadow-sm);
+      animation: pop 240ms ease;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .problem .num, .problem .sign, .problem .answer-box {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 1.7rem + 2vw, 3.8rem);
+      line-height: 1;
+    }
+    .problem .answer-box {
+      min-width: 120px;
+      padding: 0.8rem 1rem;
+      background: white;
+      border-radius: 1rem;
+      border: 3px dashed var(--color-primary);
+      color: var(--color-primary-active);
+      text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+      width: min(640px, 100%);
+    }
+    .answer-btn {
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: white;
+      border: 2px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      color: var(--color-text);
+    }
+    .answer-btn:hover { background: var(--color-surface-2); }
+    .answer-btn.correct {
+      background: var(--color-success);
+      color: white;
+      border-color: transparent;
+    }
+    .answer-btn.wrong {
+      background: var(--color-error-highlight);
+      color: var(--color-error);
+      border-color: transparent;
+    }
+
+    .feedback {
+      min-height: 36px;
+      font-weight: 900;
+      font-size: var(--text-lg);
+      text-align: center;
+    }
+    .feedback.success { color: var(--color-success); }
+    .feedback.error { color: var(--color-error); }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      margin-top: var(--space-2);
+    }
+    .pill-btn, .card-btn {
+      padding: 0.9rem 1.1rem;
+      background: var(--color-surface-2);
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .pill-btn.primary {
+      background: linear-gradient(135deg, var(--color-primary), #ffcf67);
+      color: white;
+      border-color: transparent;
+      box-shadow: var(--shadow-md);
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .fact-card {
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+    }
+    .fact-card h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-2);
+    }
+    .fact-list {
+      display: grid;
+      gap: var(--space-2);
+      color: var(--color-text-muted);
+      font-weight: 700;
+    }
+
+    .table-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+    .table-card {
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, var(--color-surface), var(--color-surface-2));
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .table-card h4 {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-2);
+    }
+    .table-lines {
+      display: grid;
+      gap: var(--space-1);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      font-weight: 800;
+    }
+
+    .progress-bar {
+      height: 16px;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-offset);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--color-success), #80e8b6);
+      border-radius: inherit;
+      transition: width 280ms ease;
+    }
+
+    .celebration {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .confetti {
+      position: absolute;
+      width: 14px;
+      height: 22px;
+      border-radius: 6px;
+      animation: celebrate 1.3s linear forwards;
+    }
+
+    .reward-badge {
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: white;
+      text-shadow: 0 4px 10px rgba(0,0,0,.2);
+      animation: celebrate 1.2s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      font-weight: 800;
+      padding: var(--space-4);
+    }
+
+    @media (max-width: 980px) {
+      .grid, .hero, .fact-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .modes { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { width: min(100% - 0.8rem, 100%); }
+      .topbar, .panel, .hero, .game-card, .sidebar { border-radius: 1.2rem; }
+      .table-grid, .mini-stats, .answers { grid-template-columns: 1fr; }
+      .brand { align-items: flex-start; }
+      .problem .num, .problem .sign, .problem .answer-box { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.8rem); }
+      .hero-illustration { min-height: 180px; }
+      .planet div { width: 60px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al juego</a>
+  <div class="app-shell">
+    <header class="topbar panel" aria-label="Cabecera principal">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Multiplica Feliz">
+            <rect x="8" y="8" width="48" height="48" rx="16" fill="currentColor" opacity="0.15"/>
+            <path d="M21 22L43 42" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <path d="M43 22L21 42" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="4" fill="currentColor"/>
+            <circle cx="46" cy="18" r="4" fill="currentColor"/>
+            <circle cx="18" cy="46" r="4" fill="currentColor"/>
+            <circle cx="46" cy="46" r="4" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Multiplica Feliz</h1>
+          <p>Juego visual para aprender las tablas del 1 al 10.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" data-theme-toggle aria-label="Cambiar modo oscuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="pill-btn" id="speechToggleBtn">Voz: ON</button>
+        <button class="pill-btn primary" id="shuffleTablesBtn">Mezclar tablas</button>
+      </div>
+    </header>
+
+    <main id="contenido" class="grid">
+      <aside class="sidebar panel" aria-label="Panel lateral de configuración">
+        <section>
+          <div class="section-title">
+            <h2>Tablas</h2>
+            <span>1 al 10</span>
+          </div>
+          <p class="helper">Puedes practicar una tabla, varias o todas juntas. El repaso completo aparece solo al pulsar el botón especial.</p>
+          <div class="table-grid" id="tableGrid"></div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h3>Marcador</h3>
+            <span id="levelBadge">Nivel 1</span>
+          </div>
+          <div class="mini-stats">
+            <div class="stat-card">
+              <strong id="scoreValue">0</strong>
+              <span>Puntos</span>
+            </div>
+            <div class="stat-card">
+              <strong id="starsValue">0</strong>
+              <span>Estrellas</span>
+            </div>
+            <div class="stat-card">
+              <strong id="correctValue">0</strong>
+              <span>Aciertos</span>
+            </div>
+            <div class="stat-card">
+              <strong id="streakValue">0</strong>
+              <span>Racha</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h3>Progreso</h3>
+            <span id="progressText">0 de 100</span>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="content">
+        <section class="hero panel">
+          <div class="hero-copy">
+            <h2>Aprender multiplicando puede ser una aventura.</h2>
+            <p>La app muestra operaciones de todas las tablas del 1 al 10, cambia el tipo de reto y da pistas visuales para que niñas y niños de 7 a 8 años practiquen jugando.</p>
+            <div class="tag-row">
+              <span class="tag">10 tablas completas</span>
+              <span class="tag">Retos visuales</span>
+              <span class="tag">Respuesta inmediata</span>
+            </div>
+          </div>
+          <div class="hero-illustration" aria-hidden="true">
+            <span class="bubble b1"></span>
+            <span class="bubble b2"></span>
+            <span class="bubble b3"></span>
+            <div class="planet">
+              <div class="p1">2</div>
+              <div class="p2">×</div>
+              <div class="p3">9</div>
+            </div>
+            <div style="position:absolute; inset:auto 16px 16px auto; display:flex; gap:10px; align-items:end;">
+              <div style="width:70px;height:88px;border-radius:24px;background:linear-gradient(180deg,#fff, #ffd9a8);box-shadow:0 14px 26px rgba(0,0,0,.16);display:grid;place-items:center;font-size:2rem;">🐻</div>
+              <div style="width:82px;height:118px;border-radius:28px;background:linear-gradient(180deg,#fff, #bde8ff);box-shadow:0 14px 26px rgba(0,0,0,.16);display:grid;place-items:center;font-size:2rem;">🚀</div>
+              <div style="width:68px;height:94px;border-radius:24px;background:linear-gradient(180deg,#fff, #dff7c7);box-shadow:0 14px 26px rgba(0,0,0,.16);display:grid;place-items:center;font-size:2rem;">🐸</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel game-card" aria-labelledby="juego-title">
+          <div class="celebration" id="celebrationLayer" aria-hidden="true"></div>
+
+          <div class="game-top">
+            <div>
+              <div class="section-title">
+                <h2 id="juego-title">Zona de juego</h2>
+                <span id="modeLabel">Modo aventura</span>
+              </div>
+              <p class="helper" id="mascotSpeech">¡Vamos a jugar!</p>
+              <p class="helper" id="modeDescription">Responde y avanza por un camino de estrellas.</p>
+              <div class="helper" style="margin-top:8px" id="comboHint">Combo x0</div>
+            </div>
+            <div class="status-badges">
+              <span class="badge orange" id="selectedTablesBadge">Tablas: 1</span>
+              <span class="badge blue" id="questionCountBadge">Pregunta 1</span>
+              <span class="badge green" id="goalBadge">Meta: 10</span>
+              <span class="badge purple" id="accuracyBadge">Precisión: 0%</span>
+            </div>
+          </div>
+
+          <div class="modes" id="modeButtons">
+            <button class="mode-btn active" data-mode="adventure">
+              <strong>Aventura</strong>
+              <span>4 respuestas para elegir.</span>
+            </button>
+            <button class="mode-btn" data-mode="rocket">
+              <strong>Cohete</strong>
+              <span>Sube de nivel con más velocidad.</span>
+            </button>
+            <button class="mode-btn" data-mode="mixed">
+              <strong>Mezcla</strong>
+              <span>Todas las tablas activas al azar.</span>
+            </button>
+          </div>
+
+          <div class="problem-wrap">
+            <div style="width:min(760px,100%);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center">
+              <div class="fact-card" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--color-surface-2),var(--color-surface));border:2px solid var(--color-border)">
+                <div id="avatarFace" style="width:74px;height:74px;border-radius:24px;background:linear-gradient(135deg,#fff5cc,#ffd36a);display:grid;place-items:center;font-size:2.4rem;box-shadow:var(--shadow-md)">😄</div>
+                <div>
+                  <h3 style="margin:0 0 4px 0">Mateo, tu ayudante</h3>
+                  <div class="helper" id="avatarText">¡Pulsa una respuesta para empezar!</div>
+                </div>
+              </div>
+              <div class="fact-card" style="min-width:170px;text-align:center;background:linear-gradient(135deg,var(--color-purple-highlight),var(--color-blue-highlight))">
+                <div style="font-family:var(--font-display);font-size:1.9rem;line-height:1">🪙</div>
+                <div class="helper" id="coinCount" style="color:var(--color-text);font-weight:900">0 monedas</div>
+              </div>
+            </div>
+
+            <div class="mascot-row">
+              <div class="mascot"><div class="mascot-mouth"></div></div>
+              <div class="problem" id="problemBox" aria-live="polite">
+                <span class="num" id="numA">2</span>
+                <span class="sign">×</span>
+                <span class="num" id="numB">3</span>
+                <span class="sign">=</span>
+                <span class="answer-box" id="answerPreview">?</span>
+              </div>
+            </div>
+
+            <div class="feedback" id="feedback" aria-live="assertive"></div>
+
+            <div id="pictorialHint"></div>
+            <div id="bigReward" style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.4rem);font-weight:900;color:var(--color-primary);min-height:1.2em;transition:transform .2s ease"></div>
+            <div class="answers" id="answers"></div>
+
+            <div class="action-row">
+              <button class="pill-btn" id="newQuestionBtn">Otra pregunta</button>
+              <button class="pill-btn primary" id="showTablesBtn">Ver todas las tablas</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="fact-grid">
+          <article class="panel fact-card">
+            <h3>Qué incluye</h3>
+            <div class="fact-list">
+              <div>Las 100 operaciones posibles, desde 1 × 1 hasta 10 × 10.</div>
+              <div>Selección libre de tablas para practicar por partes.</div>
+              <div>Modo mezcla para combinar varias tablas en una sola partida.</div>
+              <div>Recompensas visuales, rachas y nivel de progreso.</div>
+              <div>Botón especial para abrir el repaso completo solo cuando quiera.</div>
+            </div>
+          </article>
+          <article class="panel fact-card">
+            <h3>Cómo jugar</h3>
+            <div class="fact-list">
+              <div>1. Elige una o varias tablas.</div>
+              <div>2. Escoge un modo de juego.</div>
+              <div>3. Pulsa la respuesta correcta.</div>
+              <div>4. Gana estrellas por cada buena racha.</div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel game-card" aria-labelledby="tablero-title" hidden id="boardSection">
+          <div class="section-title">
+            <h2 id="tablero-title">Tablero completo</h2>
+            <span>Repaso visual</span>
+          </div>
+          <p class="helper">Aquí aparecen todas las tablas completas del 1 al 10 para que el niño pueda repasarlas en cualquier momento.</p>
+          <div class="table-board" id="tableBoard"></div>
+        </section>
+
+        <p class="footer-note">Diseñada para practicar jugando, con botones grandes, colores alegres y operaciones completas de todas las tablas.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const themeToggle = document.querySelector('[data-theme-toggle]');
+      const root = document.documentElement;
+      let currentTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', currentTheme);
+      const paintThemeIcon = () => {
+        themeToggle.innerHTML = currentTheme === 'dark'
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      };
+      paintThemeIcon();
+      themeToggle.addEventListener('click', () => {
+        currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', currentTheme);
+        paintThemeIcon();
+      });
+
+      const state = {
+        selectedTables: [1],
+        mode: 'adventure',
+        score: 0,
+        stars: 0,
+        coins: 0,
+        correct: 0,
+        asked: 0,
+        streak: 0,
+        level: 1,
+        currentQuestion: null,
+      };
+
+      const tableGrid = document.getElementById('tableGrid');
+      const tableBoard = document.getElementById('tableBoard');
+      const answersEl = document.getElementById('answers');
+      const feedbackEl = document.getElementById('feedback');
+      const answerPreview = document.getElementById('answerPreview');
+      const scoreValue = document.getElementById('scoreValue');
+      const starsValue = document.getElementById('starsValue');
+      const correctValue = document.getElementById('correctValue');
+      const streakValue = document.getElementById('streakValue');
+      const levelBadge = document.getElementById('levelBadge');
+      const progressText = document.getElementById('progressText');
+      const progressFill = document.getElementById('progressFill');
+      const selectedTablesBadge = document.getElementById('selectedTablesBadge');
+      const questionCountBadge = document.getElementById('questionCountBadge');
+      const goalBadge = document.getElementById('goalBadge');
+      const accuracyBadge = document.getElementById('accuracyBadge');
+      const modeLabel = document.getElementById('modeLabel');
+      const modeDescription = document.getElementById('modeDescription');
+      const mascotSpeech = document.getElementById('mascotSpeech');
+      const numA = document.getElementById('numA');
+      const numB = document.getElementById('numB');
+      const celebrationLayer = document.getElementById('celebrationLayer');
+      const avatarFace = document.getElementById('avatarFace');
+      const avatarText = document.getElementById('avatarText');
+      const coinCount = document.getElementById('coinCount');
+      const bigReward = document.getElementById('bigReward');
+      const comboHint = document.getElementById('comboHint');
+      const boardSection = document.getElementById('boardSection');
+
+      let audioCtx = null;
+      let speechEnabled = true;
+      function speak(text) {
+        if (!speechEnabled || !('speechSynthesis' in window)) return;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'es-ES';
+        u.rate = 0.95;
+        u.pitch = 1.15;
+        u.volume = 1;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      }
+
+      function beep(type = 'success') {
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const t = audioCtx.currentTime;
+          const o1 = audioCtx.createOscillator();
+          const g1 = audioCtx.createGain();
+          const o2 = audioCtx.createOscillator();
+          const g2 = audioCtx.createGain();
+          const freqs = type === 'success' ? [523.25, 659.25] : [220, 180];
+          [o1, o2].forEach((o, i) => { o.type = 'sine'; o.frequency.value = freqs[i]; });
+          [g1, g2].forEach(g => { g.gain.value = 0.0001; });
+          o1.connect(g1); g1.connect(audioCtx.destination);
+          o2.connect(g2); g2.connect(audioCtx.destination);
+          g1.gain.exponentialRampToValueAtTime(type === 'success' ? 0.12 : 0.08, t + 0.01);
+          g1.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+          g2.gain.exponentialRampToValueAtTime(type === 'success' ? 0.09 : 0.05, t + 0.06);
+          g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+          o1.start(t); o2.start(t + 0.04);
+          o1.stop(t + 0.2); o2.stop(t + 0.26);
+        } catch (e) {}
+      }
+
+      function bounceMascot(ok) {
+        const m = document.querySelector('.mascot');
+        if (!m) return;
+        m.style.animation = 'none';
+        m.style.transform = ok ? 'translateY(-10px) scale(1.08)' : 'translateY(2px) scale(0.98)';
+        requestAnimationFrame(() => {
+          m.style.animation = 'floaty 3.2s ease-in-out infinite';
+          m.style.transform = '';
+        });
+      }
+
+      const modeMeta = {
+        adventure: { label: 'Modo aventura', description: 'Responde y avanza por un camino de estrellas.', target: 10 },
+        rocket: { label: 'Modo cohete', description: 'Cada acierto da más puntos si mantienes la racha.', target: 15 },
+        mixed: { label: 'Modo mezcla', description: 'Usa varias tablas a la vez y demuestra memoria total.', target: 20 },
+      };
+
+      function buildTableSelector() {
+        for (let i = 1; i <= 10; i++) {
+          const btn = document.createElement('button');
+          btn.className = 'table-btn' + (state.selectedTables.includes(i) ? ' active' : '');
+          btn.type = 'button';
+          btn.dataset.value = i;
+          btn.innerHTML = `<span>Tabla del ${i}</span><small>${i}×1 a ${i}×10</small>`;
+          btn.addEventListener('click', () => toggleTable(i));
+          tableGrid.appendChild(btn);
+        }
+      }
+
+      function buildBoard() {
+        for (let i = 1; i <= 10; i++) {
+          const card = document.createElement('article');
+          card.className = 'table-card';
+          card.innerHTML = `<h4>Tabla del ${i}</h4><div class="table-lines">${Array.from({ length: 10 }, (_, idx) => `<div>${i} × ${idx + 1} = ${i * (idx + 1)}</div>`).join('')}</div>`;
+          tableBoard.appendChild(card);
+        }
+      }
+
+      function toggleTable(table) {
+        const index = state.selectedTables.indexOf(table);
+        if (index >= 0) {
+          if (state.selectedTables.length === 1) return;
+          state.selectedTables.splice(index, 1);
+        } else {
+          state.selectedTables.push(table);
+          state.selectedTables.sort((a, b) => a - b);
+        }
+        updateTableButtons();
+        nextQuestion();
+      }
+
+      function updateTableButtons() {
+        [...tableGrid.children].forEach((btn) => {
+          const value = Number(btn.dataset.value);
+          btn.classList.toggle('active', state.selectedTables.includes(value));
+        });
+        selectedTablesBadge.textContent = `Tablas: ${state.selectedTables.join(', ')}`;
+      }
+
+      function getQuestionPool() {
+        const tables = state.mode === 'mixed' ? [1,2,3,4,5,6,7,8,9,10] : state.selectedTables;
+        const a = tables[Math.floor(Math.random() * tables.length)];
+        const b = Math.floor(Math.random() * 10) + 1;
+        return { a, b, answer: a * b, groupA: a, groupB: b };
+      }
+
+      function uniqueOptions(answer) {
+        const set = new Set([answer]);
+        while (set.size < 4) {
+          const offset = Math.floor(Math.random() * 8) + 1;
+          const candidate = Math.max(0, answer + (Math.random() > 0.5 ? offset : -offset));
+          set.add(candidate);
+        }
+        return [...set].sort(() => Math.random() - 0.5);
+      }
+
+      function pictorialHint(a, b) {
+        const icons = ['🍓','🍊','🐸','⭐','🍎','🧸','🚗','🐟'];
+        const icon = icons[(a + b) % icons.length];
+        const groups = Array.from({ length: a }, () => Array.from({ length: b }, () => icon).join(' ')).map(g => `<div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap">${g}</div>`).join('');
+        return `<div class="fact-card" style="max-width:760px;background:var(--color-surface-2);margin-top:6px"><h3>Imagen de apoyo</h3><div style="display:grid;gap:8px">${groups}</div><div style="margin-top:10px;font-weight:800;color:var(--color-text-muted)">${a} grupos de ${b} ${icon}</div></div>`;
+      }
+
+      function nextQuestion() {
+        const question = getQuestionPool();
+        state.currentQuestion = question;
+        state.asked += 1;
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'feedback';
+        answerPreview.textContent = '?';
+        numA.textContent = question.a;
+        numB.textContent = question.b;
+        questionCountBadge.textContent = `Pregunta ${state.asked}`;
+        renderAnswers(uniqueOptions(question.answer));
+        updateStatus();
+      }
+
+      function renderAnswers(options) {
+        const hint = document.getElementById('pictorialHint') || (() => { const d = document.createElement('div'); d.id='pictorialHint'; d.className='fact-card'; answersEl.parentElement.insertBefore(d, answersEl); return d; })();
+        hint.innerHTML = pictorialHint(state.currentQuestion.a, state.currentQuestion.b);
+        answersEl.innerHTML = '';
+        options.forEach((option) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'answer-btn';
+          btn.textContent = option;
+          btn.addEventListener('click', () => checkAnswer(option, btn));
+          answersEl.appendChild(btn);
+        });
+      }
+
+      function showReward(symbol) {
+        const el = document.createElement('div');
+        el.className = 'reward-badge';
+        el.textContent = symbol;
+        el.style.left = `${20 + Math.random() * 60}%`;
+        el.style.top = `${10 + Math.random() * 30}%`;
+        celebrationLayer.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+
+      function blastConfetti() {
+        showReward('⭐');
+        showReward('🪙');
+        const colors = ['#ff8a00', '#3f7cff', '#2ca66f', '#8854ff', '#ffd56b'];
+        for (let i = 0; i < 18; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti';
+          piece.style.left = `${Math.random() * 100}%`;
+          piece.style.top = `${Math.random() * 20 + 4}%`;
+          piece.style.background = colors[i % colors.length];
+          piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+          piece.style.animationDelay = `${Math.random() * 0.18}s`;
+          celebrationLayer.appendChild(piece);
+        }
+        setTimeout(() => celebrationLayer.innerHTML = '', 1400);
+      }
+
+      function checkAnswer(option, button) {
+        const correct = state.currentQuestion.answer;
+        answerPreview.textContent = option;
+        [...answersEl.children].forEach((btn) => btn.disabled = true);
+        if (option === correct) {
+          button.classList.add('correct');
+          state.correct += 1;
+          state.streak += 1;
+          const gain = state.mode === 'rocket' ? 15 + state.streak : 10 + Math.min(state.streak, 5);
+          state.score += gain;
+          state.coins += 1 + Math.floor(state.streak / 2);
+          if (state.streak % 3 === 0) state.stars += 1;
+          feedbackEl.textContent = '¡Muy bien!';
+          feedbackEl.className = 'feedback success';
+          avatarFace.textContent = ['😄','🤩','😎','🚀'][state.streak % 4];
+          avatarText.textContent = ['¡Genial!','¡Sigue así!','¡Eres una estrella!','¡Lo tienes!'][state.streak % 4];
+          bigReward.textContent = `+${gain} puntos`;
+          comboHint.textContent = `Combo x${state.streak}`;
+          beep('success');
+          speak('¡Muy bien!');
+          bounceMascot(true);
+          blastConfetti();
+        } else {
+          button.classList.add('wrong');
+          state.streak = 0;
+          feedbackEl.textContent = `La correcta era ${correct}`;
+          feedbackEl.className = 'feedback error';
+          avatarFace.textContent = '😅';
+          avatarText.textContent = 'Casi, prueba otra vez';
+          bigReward.textContent = 'Inténtalo de nuevo';
+          comboHint.textContent = 'Combo x0';
+          beep('wrong');
+          speak(`La correcta era ${correct}`);
+          bounceMascot(false);
+          [...answersEl.children].forEach((btn) => {
+            if (Number(btn.textContent) === correct) btn.classList.add('correct');
+          });
+        }
+        state.level = Math.max(1, Math.floor(state.score / 80) + 1);
+        updateStatus();
+        setTimeout(nextQuestion, 1200);
+      }
+
+      function updateStatus() {
+        scoreValue.textContent = state.score;
+        starsValue.textContent = state.stars;
+        coinCount.textContent = `${state.coins} monedas`;
+        correctValue.textContent = state.correct;
+        streakValue.textContent = state.streak;
+        levelBadge.textContent = `Nivel ${state.level}`;
+        const target = modeMeta[state.mode].target * 10;
+        const progress = Math.min(100, Math.round((state.score / target) * 100));
+        progressText.textContent = `${Math.min(state.score, target)} de ${target}`;
+        progressFill.style.width = `${progress}%`;
+        goalBadge.textContent = `Meta: ${modeMeta[state.mode].target}`;
+        modeLabel.textContent = modeMeta[state.mode].label;
+        modeDescription.textContent = modeMeta[state.mode].description;
+        const accuracy = state.asked ? Math.round((state.correct / state.asked) * 100) : 0;
+        accuracyBadge.textContent = `Precisión: ${accuracy}%`;
+      }
+
+      document.getElementById('speechToggleBtn').addEventListener('click', () => {
+        speechEnabled = !speechEnabled;
+        document.getElementById('speechToggleBtn').textContent = `Voz: ${speechEnabled ? 'ON' : 'OFF'}`;
+        if (!speechEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      });
+
+      document.getElementById('newQuestionBtn').addEventListener('click', nextQuestion);
+      document.getElementById('showTablesBtn').addEventListener('click', () => {
+        boardSection.hidden = !boardSection.hidden;
+        if (!boardSection.hidden) boardSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('showTablesBtn').textContent = boardSection.hidden ? 'Ver todas las tablas' : 'Ocultar tablas';
+      });
+      document.getElementById('shuffleTablesBtn').addEventListener('click', () => {
+        state.selectedTables = [1,2,3,4,5,6,7,8,9,10].sort(() => Math.random() - 0.5).slice(0, 4).sort((a,b) => a-b);
+        updateTableButtons();
+        nextQuestion();
+      });
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mode-btn').forEach((item) => item.classList.remove('active'));
+          btn.classList.add('active');
+          state.mode = btn.dataset.mode;
+          if (state.mode === 'mixed') {
+            state.selectedTables = [1,2,3,4,5,6,7,8,9,10];
+          }
+          updateTableButtons();
+          nextQuestion();
+        });
+      });
+
+      buildTableSelector();
+      buildBoard();
+      updateTableButtons();
+      updateStatus();
+      nextQuestion();
+      speak('¡Vamos a jugar!');
+    })();
+  </script>
+</body>
+</html>
